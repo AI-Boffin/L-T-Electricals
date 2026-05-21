@@ -8,6 +8,7 @@ import {
   ExternalLink,
   Factory,
   FileCheck2,
+  HelpCircle,
   House,
   Lightbulb,
   Mail,
@@ -25,6 +26,7 @@ import { ContactForm } from "@/components/contact-form";
 import { EmergencyButton } from "@/components/emergency-button";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import {
   Accordion,
   AccordionContent,
@@ -286,9 +288,102 @@ function FlashBannerCard({ className }: { className?: string }) {
   );
 }
 
+const faqItems = [
+  {
+    question: "What areas do you cover for electrical services?",
+    answer: "L&T Electricals is based in Darwen, Lancashire. We provide domestic, commercial, and industrial electrical services across Darwen, Blackburn, Preston, Burnley, Bolton, and the wider North West area.",
+  },
+  {
+    question: "What is an EICR and how often do I need one?",
+    answer: "An EICR (Electrical Installation Condition Report) is a formal survey that inspects the safety and condition of the electrical wiring in a property. Landlords are legally required to have an EICR done every 5 years or at the start of a new tenancy. Homeowners are recommended to have one every 10 years, or when buying a new home.",
+  },
+  {
+    question: "Are you fully certified and insured?",
+    answer: "Yes, absolutely. Liam Crooks is a fully qualified electrician with over 18 years of experience. L&T Electricals is fully insured with comprehensive public liability insurance, and all works are carried out in full compliance with BS 7671 wiring regulations and Building Regulations.",
+  },
+  {
+    question: "How long does a house rewire typically take?",
+    answer: "A standard house rewire varies depending on the property size and occupancy. Typically, a standard 3-bedroom domestic property takes between 3 to 5 working days. Liam manages the rewire efficiently to minimize disruption, keeping the work tidy and ensuring your safety throughout.",
+  },
+  {
+    question: "Do you charge for providing a quote?",
+    answer: "No. We believe in being honest and reliable from the start. We provide free, transparent, and detailed quotes with no obligation. We'll discuss your requirements, explain the options clearly, and give you a fair price.",
+  },
+  {
+    question: "Do you provide emergency callouts for electrical faults?",
+    answer: "Yes, we provide emergency electrical support for homes, landlords, and businesses across Darwen and surrounding areas when critical issues like total power failure, smoking fuse boards, or dangerous faults occur. Simply use our emergency contact options.",
+  },
+];
+
 export default function Home() {
   return (
     <main className="overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Electrician",
+                "@id": "https://lntelectricals.co.uk/#electrician",
+                "name": "L&T Electricals",
+                "image": "https://lntelectricals.co.uk/images/electricalservices.jpeg",
+                "telephone": "07485 035381",
+                "email": "enquiries@lntelectricals.co.uk",
+                "url": "https://lntelectricals.co.uk",
+                "address": {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Darwen",
+                  "addressRegion": "Lancashire",
+                  "postalCode": "BB3",
+                  "addressCountry": "GB"
+                },
+                "geo": {
+                  "@type": "GeoCoordinates",
+                  "latitude": 53.6974,
+                  "longitude": -2.4644
+                },
+                "areaServed": [
+                  { "@type": "Place", "name": "Darwen" },
+                  { "@type": "Place", "name": "Blackburn" },
+                  { "@type": "Place", "name": "Preston" },
+                  { "@type": "Place", "name": "Burnley" },
+                  { "@type": "Place", "name": "Bolton" },
+                  { "@type": "Place", "name": "Lancashire" }
+                ],
+                "priceRange": "$$",
+                "openingHoursSpecification": {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                    "Sunday"
+                  ],
+                  "opens": "00:00",
+                  "closes": "23:59"
+                }
+              },
+              {
+                "@type": "FAQPage",
+                "@context": "https://schema.org",
+                "mainEntity": faqItems.map((item) => ({
+                  "@type": "Question",
+                  "name": item.question,
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": item.answer
+                  }
+                }))
+              }
+            ]
+          })
+        }}
+      />
       <Navbar />
 
       <section className="relative isolate overflow-hidden pt-36 sm:pt-40 lg:pt-40">
@@ -408,6 +503,14 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Animated Scroll Indicator */}
+        <div className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 hidden md:flex flex-col items-center gap-1.5 text-white/35">
+          <span className="text-[9px] font-semibold tracking-[0.25em] uppercase text-white/50">Scroll</span>
+          <div className="flex h-8 w-5 justify-center rounded-full border border-white/20 p-1">
+            <div className="h-1.5 w-1 animate-bounce rounded-full bg-[var(--brand-yellow)]" />
           </div>
         </div>
       </section>
@@ -979,6 +1082,40 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section id="faq" className="relative py-14 sm:py-18">
+        <div className="mx-auto max-w-4xl px-6 sm:px-8">
+          <SectionIntro
+            dark
+            label="FAQ"
+            title="Frequently Asked Questions"
+            description="Have questions about our electrical services? Liam provides honest answers, clear explanations, and straightforward guidance for domestic, commercial, and industrial jobs."
+          />
+
+          <div className="mt-10 rounded-[2rem] border border-white/12 bg-white/6 p-6 sm:p-8 backdrop-blur-sm">
+            <Accordion>
+              {faqItems.map((item, index) => (
+                <AccordionItem
+                  key={`faq-${index}`}
+                  value={`faq-${index}`}
+                  className="border-white/10"
+                >
+                  <AccordionTrigger className="gap-3 rounded-[1rem] border border-white/10 bg-white/4 px-5 py-4 text-left text-base font-semibold leading-6 text-white hover:bg-white/8 hover:no-underline">
+                    <span className="flex items-center gap-3">
+                      <HelpCircle className="size-5 shrink-0 text-[var(--brand-yellow)]" />
+                      {item.question}
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="px-5 pt-3 pb-4 text-sm leading-7 text-white/70">
+                    {item.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="relative py-14 sm:py-18">
         <div className="mx-auto grid max-w-7xl gap-6 px-6 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
           <Card className="contact-panel overflow-hidden rounded-[2rem] border-white/12 bg-white/6 text-white backdrop-blur-sm">
@@ -1063,6 +1200,7 @@ export default function Home() {
       </section>
 
       <Footer />
+      <ScrollToTop />
     </main>
   );
 }
