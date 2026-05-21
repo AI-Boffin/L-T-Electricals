@@ -196,7 +196,7 @@ export default function CookiesPage() {
             </p>
             <ul className="space-y-2">
               <li>Phone: 07485 035381</li>
-              <li>Email: l.telectricals2021@gmail.com</li>
+              <li>Email: enquiries@lntelectricals.co.uk</li>
               <li>Location: Darwen, Lancashire</li>
             </ul>
           </section>

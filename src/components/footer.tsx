@@ -97,11 +97,11 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:l.telectricals2021@gmail.com"
+                  href="mailto:enquiries@lntelectricals.co.uk"
                   className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-[#ffd33d]"
                 >
                   <Mail className="size-4 text-[#ffd33d]" />
-                  l.telectricals2021@gmail.com
+                  enquiries@lntelectricals.co.uk
                 </a>
               </li>
               <li>

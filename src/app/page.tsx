@@ -1013,7 +1013,7 @@ export default function Home() {
                 <Phone className="size-5 text-[var(--brand-yellow)]" />
               </a>
               <a
-                href="mailto:l.telectricals2021@gmail.com"
+                href="mailto:enquiries@lntelectricals.co.uk"
                 className="flex items-center justify-between rounded-[1.4rem] border border-white/12 bg-white/6 px-5 py-4 hover:bg-white/10"
               >
                 <div>
@@ -1021,7 +1021,7 @@ export default function Home() {
                     Email Liam
                   </p>
                   <p className="mt-2 font-heading text-sm sm:text-base leading-none font-semibold break-all">
-                    l.telectricals2021@gmail.com
+                    enquiries@lntelectricals.co.uk
                   </p>
                 </div>
                 <Mail className="size-5 shrink-0 text-[var(--brand-yellow)]" />
