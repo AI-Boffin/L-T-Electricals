@@ -45,6 +45,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const facebookUrl = "https://www.facebook.com/LTElectricals";
+const googleReviewsUrl = "https://www.google.com/search?sca_esv=987102333fe88aad&rlz=1C1GCEA_enGB1163GB1165&sxsrf=ANbL-n6kmy3RaIrgY2gUmiu-MAWVl-ITIw:1779398728254&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOXka-00_Ef5ocIDexkqJ4HQ-T07bFiAw9jEQfroI-7Ni0w_SLZK1gtzJYgqL4Csgtrl6b43OnT3frwLICZVFS3n666vo&q=L%26T+Electricals+Reviews&sa=X&ved=2ahUKEwjzzvHoqMuUAxXVZ_EDHZQoCOcQ0bkNegQIJBAF&biw=1536&bih=730&dpr=1.25";
 
 const movingServices = [
   "Full house rewires",
@@ -439,7 +440,7 @@ export default function Home() {
                 <EmergencyButton className="border-[#ff8a8a]/55 bg-[#ef4444] font-semibold text-white shadow-[0_18px_46px_-24px_rgba(239,68,68,0.95)] hover:border-[#ffb3b3]/70 hover:bg-[#dc2626]" />
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-white/72">
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/72">
                 <span className="inline-flex items-center gap-2">
                   <MapPin className="size-4 text-[var(--brand-yellow)]" />
                   Darwen based
@@ -452,6 +453,15 @@ export default function Home() {
                   <Phone className="size-4 text-[var(--brand-yellow)]" />
                   07485 035381
                 </span>
+                <a
+                  href={googleReviewsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--brand-yellow)]"
+                >
+                  <span className="text-yellow-400 font-semibold">★★★★★</span>
+                  <span className="underline decoration-dotted underline-offset-4">5.0 Google Reviews</span>
+                </a>
               </div>
 
               <div className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -972,28 +982,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Facebook Section */}
+      {/* Facebook & Google Reviews Section */}
       <section className="relative py-14 sm:py-18 overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(37,83,255,0.15),rgba(255,211,61,0.1))]" />
         <div className="mx-auto max-w-7xl px-6 sm:px-8 relative">
           <div className="rounded-[2.5rem] border border-[#ffd33d]/30 bg-white/5 backdrop-blur-sm p-8 sm:p-12 lg:p-16">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#1877F2]/30 bg-[#1877F2]/20 px-4 py-2">
-                  <svg className="size-5 text-[#1877F2]" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                  </svg>
-                  <span className="text-sm font-semibold text-white">Follow on Facebook</span>
+                <div className="flex flex-wrap gap-2.5">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#1877F2]/30 bg-[#1877F2]/20 px-4 py-2">
+                    <svg className="size-4 text-[#1877F2]" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                    <span className="text-xs font-semibold text-white">Facebook</span>
+                  </div>
+                  <a
+                    href={googleReviewsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#ea4335]/30 bg-[#ea4335]/20 px-4 py-2 transition-all hover:bg-[#ea4335]/30"
+                  >
+                    <svg className="size-3.5 text-[#ea4335]" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-6.887 4.114-4.68 0-8.5-3.87-8.5-8.5s3.82-8.5 8.5-8.5c2.19 0 4.09.81 5.58 2.22l3.23-3.23C18.66 1.25 15.69 0 12.24 0 5.58 0 0 5.58 0 12.24s5.58 12.24 12.24 12.24c6.98 0 11.6-4.91 11.6-11.82 0-.8-.08-1.57-.22-2.38H12.24z"/>
+                    </svg>
+                    <span className="text-xs font-semibold text-white">★★★★★ 5.0 on Google</span>
+                  </a>
                 </div>
 
                 <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
-                  See more of Liam&apos;s work on Facebook
+                  Follow Liam on Facebook &amp; Read Reviews on Google
                 </h2>
 
                 <p className="text-lg text-white/70 max-w-2xl leading-8">
-                  Browse through photos and videos of completed jobs, before-and-after transformations,
-                  customer reviews, and the latest projects. Get a real feel for the quality and
-                  standard of work L&T Electricals delivers.
+                  Browse through photos and videos of completed domestic and commercial projects on Facebook, 
+                  and read five-star feedback left by homeowners and landlords on Google Reviews.
                 </p>
 
                 <div className="flex flex-wrap gap-3 text-sm">
@@ -1007,22 +1029,36 @@ export default function Home() {
                   </span>
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-white/80">
                     <CheckCircle2 className="size-4 text-[#ffd33d]" />
-                    Customer reviews
+                    5-Star Google ratings
                   </span>
                 </div>
 
-                <a
-                  href={facebookUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-3 rounded-full bg-[#1877F2] px-8 py-4 text-lg font-semibold text-white shadow-[0_20px_40px_-15px_rgba(24,119,242,0.5)] transition-all hover:bg-[#1877F2]/90 hover:scale-105"
-                >
-                  <svg className="size-6" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                  </svg>
-                  Visit L&T Electricals on Facebook
-                  <ExternalLink className="size-5" />
-                </a>
+                <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center">
+                  <a
+                    href={facebookUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-3 rounded-full bg-[#1877F2] px-8 py-4 text-base sm:text-lg font-semibold text-white shadow-[0_20px_40px_-15px_rgba(24,119,242,0.5)] transition-all hover:bg-[#1877F2]/90 hover:scale-105"
+                  >
+                    <svg className="size-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                    Visit Liam on Facebook
+                    <ExternalLink className="size-5" />
+                  </a>
+                  <a
+                    href={googleReviewsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-3 rounded-full bg-[#ea4335] px-8 py-4 text-base sm:text-lg font-semibold text-white shadow-[0_20px_40px_-15px_rgba(234,67,53,0.5)] transition-all hover:bg-[#ea4335]/90 hover:scale-105"
+                  >
+                    <svg className="size-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-6.887 4.114-4.68 0-8.5-3.87-8.5-8.5s3.82-8.5 8.5-8.5c2.19 0 4.09.81 5.58 2.22l3.23-3.23C18.66 1.25 15.69 0 12.24 0 5.58 0 0 5.58 0 12.24s5.58 12.24 12.24 12.24c6.98 0 11.6-4.91 11.6-11.82 0-.8-.08-1.57-.22-2.38H12.24z"/>
+                    </svg>
+                    Read Google Reviews
+                    <ExternalLink className="size-5" />
+                  </a>
+                </div>
               </div>
 
               <div className="hidden lg:block">
