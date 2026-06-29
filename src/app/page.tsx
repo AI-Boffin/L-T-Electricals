@@ -289,6 +289,48 @@ function FlashBannerCard({ className }: { className?: string }) {
   );
 }
 
+function AwardCards({ className }: { className?: string }) {
+  return (
+    <div className={cn("grid grid-cols-2 gap-4", className)}>
+      <div className="rounded-[1.8rem] border border-white/12 bg-white/6 p-3 text-center backdrop-blur-sm">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/5">
+          <Image
+            src="/images/sparkyawardnew.jpeg"
+            alt="Sparky of the Year Award Certificate"
+            fill
+            sizes="(max-width: 1024px) 50vw, 25vw"
+            className="object-cover"
+          />
+        </div>
+        <p className="mt-3 font-heading text-xs font-semibold text-white leading-tight">
+          Sparky of the Year
+        </p>
+        <p className="text-[10px] text-[var(--brand-yellow)] font-medium mt-1">
+          Liam Crooks
+        </p>
+      </div>
+
+      <div className="rounded-[1.8rem] border border-white/12 bg-white/6 p-3 text-center backdrop-blur-sm">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/5">
+          <Image
+            src="/images/aprenticeyear.jpeg"
+            alt="Apprentice of the Year Award Certificate"
+            fill
+            sizes="(max-width: 1024px) 50vw, 25vw"
+            className="object-cover"
+          />
+        </div>
+        <p className="mt-3 font-heading text-xs font-semibold text-white leading-tight">
+          Apprentice of the Year
+        </p>
+        <p className="text-[10px] text-[var(--brand-yellow)] font-medium mt-1">
+          Kian Duckworth
+        </p>
+      </div>
+    </div>
+  );
+}
+
 const faqItems = [
   {
     question: "What areas do you cover for electrical services?",
@@ -679,6 +721,7 @@ export default function Home() {
                 })}
               </div>
             </div>
+            <AwardCards className="lg:hidden" />
           </div>
 
           <div className="hidden gap-8 lg:grid lg:grid-cols-[0.94fr_1.06fr] lg:items-start">
@@ -710,6 +753,7 @@ export default function Home() {
               </div>
 
               <FlashBannerCard className="hidden lg:block" />
+              <AwardCards className="hidden lg:grid" />
             </div>
 
             <div className="space-y-8">
