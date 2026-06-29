@@ -529,7 +529,6 @@ export default function Home() {
                   alt="L&T Electricals electrical services list covering rewires, outdoor lights, EV chargers, fault finding and EICR reports"
                   width={1254}
                   height={1254}
-                  priority
                   unoptimized
                   className="h-auto w-full rounded-[1.35rem] object-contain"
                 />
