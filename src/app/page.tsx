@@ -214,7 +214,7 @@ const reportingReasons = [
 ];
 
 const proofPoints = [
-  "Men In Business Award Winner - Sparky of The Year 2025",
+  "Men In Business Award Winner - Sparky of The Year 2025 & 2026",
   "18+ years experience",
   "Darwen based",
   "Insured & qualified",
@@ -296,14 +296,14 @@ function AwardCards({ className }: { className?: string }) {
         <div className="relative aspect-[3/4] overflow-hidden rounded-[1.2rem] border border-white/10 bg-white/5">
           <Image
             src="/images/sparkyawardnew.jpeg"
-            alt="Sparky of the Year Award Certificate"
+            alt="Sparky of the Year 2025 & 2026 Award Certificate"
             fill
             sizes="(max-width: 1024px) 50vw, 25vw"
             className="object-cover"
           />
         </div>
         <p className="mt-3 font-heading text-xs font-semibold text-white leading-tight">
-          Sparky of the Year
+          Sparky of the Year 2025 &amp; 2026
         </p>
         <p className="text-[10px] text-[var(--brand-yellow)] font-medium mt-1">
           Liam Crooks
@@ -439,7 +439,7 @@ export default function Home() {
             <div className="relative z-10 min-w-0 max-w-3xl text-white">
               <Badge className="hero-badge">
                 <Award className="size-3.5" />
-                Men In Business Award Winner - Sparky of The Year 2025
+                Men In Business Award Winner - Sparky of The Year 2025 &amp; 2026
               </Badge>
 
               <h1 className="headline-balance mt-6 font-heading text-5xl leading-[0.93] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
@@ -544,7 +544,7 @@ export default function Home() {
                   <div>
                     <p className="award-panel-kicker">Liam Crooks</p>
                     <h3 className="font-heading text-2xl font-semibold text-white">
-                      Sparky of the Year 2025
+                      Sparky of the Year 2025 &amp; 2026
                     </h3>
                     <p className="mt-2 text-sm leading-6 text-white/74">
                       Men In Business Award Winner with more than 18 years of
@@ -651,7 +651,7 @@ export default function Home() {
               <div className="relative min-h-[21.5rem] overflow-hidden rounded-[1.35rem] border border-white/18 bg-[radial-gradient(circle_at_50%_18%,rgba(255,211,61,0.16),transparent_34%),linear-gradient(160deg,rgba(255,255,255,0.08),rgba(37,83,255,0.12))] sm:min-h-[27rem]">
                 <Image
                   src="/images/awardliam.png"
-                  alt="Liam Crooks with his Sparky of the Year award"
+                  alt="Liam Crooks with his Sparky of the Year 2025 & 2026 awards"
                   fill
                   sizes="(max-width: 1024px) 100vw, 38vw"
                   className="rounded-[1.15rem] object-contain p-1.5 drop-shadow-[0_20px_32px_rgba(0,0,0,0.26)]"
@@ -729,7 +729,7 @@ export default function Home() {
                 <div className="relative min-h-[21.5rem] overflow-hidden rounded-[1.35rem] border border-white/18 bg-[radial-gradient(circle_at_50%_18%,rgba(255,211,61,0.16),transparent_34%),linear-gradient(160deg,rgba(255,255,255,0.08),rgba(37,83,255,0.12))] sm:min-h-[27rem]">
                   <Image
                     src="/images/awardliam.png"
-                    alt="Liam Crooks with his Sparky of the Year award"
+                    alt="Liam Crooks with his Sparky of the Year 2025 & 2026 awards"
                     fill
                     sizes="(max-width: 1024px) 100vw, 38vw"
                     className="rounded-[1.15rem] object-contain p-1.5 drop-shadow-[0_20px_32px_rgba(0,0,0,0.26)]"
@@ -892,7 +892,7 @@ export default function Home() {
                 Award-winning service
               </p>
               <h3 className="mt-3 font-heading text-2xl leading-none font-semibold">
-                Liam Crooks, Sparky of the Year 2025
+                Liam Crooks, Sparky of the Year 2025 &amp; 2026
               </h3>
               <p className="mt-3 text-sm leading-7 text-white/74">
                 The award matters because it backs up what the business is built
