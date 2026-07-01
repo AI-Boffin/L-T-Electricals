@@ -104,7 +104,7 @@ export async function POST(request: Request) {
   const attachments = await Promise.all(
     files.map(async (file) => ({
       content: Buffer.from(await file.arrayBuffer()),
-      contentType: file.type,
+      content_type: file.type,
       filename: file.name,
     })),
   );

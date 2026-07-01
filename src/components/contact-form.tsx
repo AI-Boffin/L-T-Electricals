@@ -1,6 +1,7 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useDeferredValue, useState } from "react";
+import { X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -49,9 +50,10 @@ export function ContactForm() {
   );
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(event.currentTarget.files ?? []);
+    const newFiles = Array.from(event.currentTarget.files ?? []);
+    const updatedFiles = [...selectedFiles, ...newFiles];
 
-    if (files.length > MAX_FILES) {
+    if (updatedFiles.length > MAX_FILES) {
       event.currentTarget.value = "";
       setSelectedFiles([]);
       setSubmissionState({
@@ -61,7 +63,7 @@ export function ContactForm() {
       return;
     }
 
-    const totalSize = files.reduce((total, file) => total + file.size, 0);
+    const totalSize = updatedFiles.reduce((total, file) => total + file.size, 0);
 
     if (totalSize > MAX_TOTAL_SIZE) {
       event.currentTarget.value = "";
@@ -73,7 +75,7 @@ export function ContactForm() {
       return;
     }
 
-    const invalidFile = files.find(
+    const invalidFile = updatedFiles.find(
       (file) =>
         !file.type.startsWith("image/") && !file.type.startsWith("video/"),
     );
@@ -88,11 +90,18 @@ export function ContactForm() {
       return;
     }
 
-    setSelectedFiles(files);
+    setSelectedFiles(updatedFiles);
+
+    // Reset native input value so selecting the same file triggers change again
+    event.currentTarget.value = "";
 
     if (submissionState.type === "error") {
       setSubmissionState({ message: "", type: "idle" });
     }
+  }
+
+  function handleRemoveFile(indexToRemove: number) {
+    setSelectedFiles((prev) => prev.filter((_, index) => index !== indexToRemove));
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -103,6 +112,12 @@ export function ContactForm() {
     const form = event.currentTarget;
     const formData = new FormData(form);
     formData.set("service", selectedService);
+
+    // Manually serialize files from the React state instead of the native input
+    formData.delete("attachments");
+    selectedFiles.forEach((file) => {
+      formData.append("attachments", file);
+    });
 
     try {
       const response = await fetch("/api/contact", {
@@ -263,17 +278,27 @@ export function ContactForm() {
               </span>
             </p>
             <div className="grid gap-2 sm:grid-cols-2">
-              {deferredFiles.map((file) => (
+              {deferredFiles.map((file, index) => (
                 <div
                   key={`${file.name}-${file.lastModified}`}
-                  className="rounded-2xl border border-white/10 bg-white/8 px-3 py-2.5 text-sm"
+                  className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/8 px-3.5 py-2.5 text-sm"
                 >
-                  <p className="truncate font-medium text-white">
-                    {file.name}
-                  </p>
-                  <p className="mt-1 text-white/55">
-                    {formatFileSize(file.size)}
-                  </p>
+                  <div className="min-w-0 flex-1 pr-2">
+                    <p className="truncate font-medium text-white">
+                      {file.name}
+                    </p>
+                    <p className="mt-0.5 text-xs text-white/55">
+                      {formatFileSize(file.size)}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveFile(index)}
+                    className="text-white/40 hover:text-red-400 transition-colors p-1"
+                    aria-label={`Remove ${file.name}`}
+                  >
+                    <X className="size-4" />
+                  </button>
                 </div>
               ))}
             </div>
