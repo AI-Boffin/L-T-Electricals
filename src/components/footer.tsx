@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand-logo";
+import { evChargingService, services } from "@/lib/services";
+import { business } from "@/lib/business";
 
 const legalLinks = [
   { label: "Terms & Conditions", href: "/terms" },
@@ -9,22 +11,18 @@ const legalLinks = [
   { label: "Cookie Policy", href: "/cookies" },
 ];
 
-const serviceLinks = [
-  { label: "Domestic", href: "/#services" },
-  { label: "Commercial", href: "/#services" },
-  { label: "Industrial", href: "/#services" },
-  { label: "EICR Reports", href: "/#eicr" },
-];
+const serviceLinks = [...services, evChargingService].map(service => ({ label: service.title, href: service.href }));
 
 const navLinks = [
-  { label: "Why Liam", href: "/#liam" },
+  { label: "Meet Liam", href: "/#liam" },
   { label: "Services", href: "/#services" },
-  { label: "EICR", href: "/#eicr" },
+  { label: "Our work", href: "/#our-work" },
+  { label: "Areas we cover", href: "/#areas" },
+  { label: "Read & leave reviews", href: "/#reviews" },
   { label: "Contact", href: "/#contact" },
 ];
 
-const facebookUrl = "https://www.facebook.com/LTElectricals";
-const googleReviewsUrl = "https://www.google.com/search?sca_esv=987102333fe88aad&rlz=1C1GCEA_enGB1163GB1165&sxsrf=ANbL-n6kmy3RaIrgY2gUmiu-MAWVl-ITIw:1779398728254&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOXka-00_Ef5ocIDexkqJ4HQ-T07bFiAw9jEQfroI-7Ni0w_SLZK1gtzJYgqL4Csgtrl6b43OnT3frwLICZVFS3n666vo&q=L%26T+Electricals+Reviews&sa=X&ved=2ahUKEwjzzvHoqMuUAxXVZ_EDHZQoCOcQ0bkNegQIJBAF&biw=1536&bih=730&dpr=1.25";
+const { facebookUrl, googleReviewsUrl } = business;
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -40,9 +38,11 @@ export function Footer() {
               <span className="text-[#ffd33d] font-semibold">Honest</span>,{" "}
               <span className="text-[#ffd33d] font-semibold">reliable</span> and{" "}
               <span className="text-[#ffd33d] font-semibold">efficient</span>{" "}
-              electrical services across Darwen and the surrounding areas.
-              Fully insured and qualified with 18+ years experience.
+              domestic and commercial electrical services across Blackburn,
+              Darwen, Accrington, Great Harwood and surrounding Lancashire areas.
+              Run by Liam, with over 20 years of experience.
             </p>
+            <p className="font-heading text-sm font-semibold text-[#ffd33d]">Not to shock, but only electrify.</p>
             <div className="flex gap-4 pt-1">
               <a
                 href={facebookUrl}
@@ -115,20 +115,20 @@ export function Footer() {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="tel:07485035381"
+                  href={business.phoneHref}
                   className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-[#ffd33d]"
                 >
                   <Phone className="size-4 text-[#ffd33d]" />
-                  07485 035381
+                  {business.phone}
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:enquiries@lntelectricals.co.uk"
+                  href={business.emailHref}
                   className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-[#ffd33d]"
                 >
                   <Mail className="size-4 text-[#ffd33d]" />
-                  enquiries@lntelectricals.co.uk
+                  {business.email}
                 </a>
               </li>
               <li>

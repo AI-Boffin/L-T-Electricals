@@ -8,18 +8,23 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { business } from "@/lib/business";
 
 const SERVICE_OPTIONS = [
-  "Residential",
+  "Domestic",
   "Commercial",
-  "Industrial",
-  "EICR Reporting",
-  "Fault Finding",
-  "Lighting / Upgrades",
+  "House / Office Rewire",
+  "EICR / Landlord EICR",
+  "Consumer Unit",
+  "EV Charger Installation",
+  "Indoor / Outdoor Lighting",
+  "Sockets / Switches",
+  "Small Electrical Job",
 ];
 
 const MAX_FILES = 5;
-const MAX_TOTAL_SIZE = 15 * 1024 * 1024;
+const MAX_TOTAL_SIZE = 4 * 1024 * 1024;
 
 type SubmissionState = {
   message: string;
@@ -67,9 +72,8 @@ export function ContactForm() {
 
     if (totalSize > MAX_TOTAL_SIZE) {
       event.currentTarget.value = "";
-      setSelectedFiles([]);
       setSubmissionState({
-        message: "Attachments need to stay under 15MB in total.",
+        message: "Attachments must total 4MB or less. Please remove a file or choose smaller images or videos.",
         type: "error",
       });
       return;
@@ -166,6 +170,8 @@ export function ContactForm() {
             id="name"
             name="name"
             required
+            minLength={2}
+            autoComplete="name"
             placeholder="Your name"
             className="h-11 rounded-2xl border-white/12 bg-white/8 text-white placeholder:text-white/40"
           />
@@ -177,6 +183,7 @@ export function ContactForm() {
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
             required
             placeholder="you@example.com"
             className="h-11 rounded-2xl border-white/12 bg-white/8 text-white placeholder:text-white/40"
@@ -189,6 +196,8 @@ export function ContactForm() {
             id="phone"
             name="phone"
             type="tel"
+            autoComplete="tel"
+            inputMode="tel"
             placeholder="Best number to call back"
             className="h-11 rounded-2xl border-white/12 bg-white/8 text-white placeholder:text-white/40"
           />
@@ -213,6 +222,7 @@ export function ContactForm() {
             <button
               key={service}
               type="button"
+              aria-pressed={selectedService === service}
               onClick={() => setSelectedService(service)}
               className={cn(
                 "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
@@ -263,7 +273,7 @@ export function ContactForm() {
             className="h-auto cursor-pointer rounded-2xl border-white/12 bg-white/8 px-3 py-2.5 text-white file:mr-3 file:inline-flex file:h-9 file:items-center file:justify-center file:rounded-full file:border-0 file:bg-[#ffd33d] file:px-4 file:py-0 file:text-sm file:font-medium file:leading-none file:text-[#0c1a4b]"
           />
           <p className="text-sm leading-6 text-white/55">
-            Up to {MAX_FILES} files, 15MB total. Images and short video clips
+            Up to {MAX_FILES} files, 4MB total. Images and short video clips
             are accepted.
           </p>
         </div>
@@ -317,6 +327,7 @@ export function ContactForm() {
           )}
         >
           {submissionState.message}
+          {submissionState.type === "error" && <p className="mt-2">You can also <a href={business.phoneHref} className="font-semibold underline">call Liam on {business.phone}</a> or <a href={business.emailHref} className="font-semibold underline">email him directly</a>.</p>}
         </div>
       )}
 
@@ -328,6 +339,7 @@ export function ContactForm() {
       >
         {isSubmitting ? "Sending enquiry..." : "Send enquiry to Liam"}
       </Button>
+      <p className="text-xs leading-6 text-white/70">Your details are used to respond to your enquiry. Read our <Link href="/privacy" className="underline hover:text-[#ffd33d]">privacy policy</Link>.</p>
     </form>
   );
 }

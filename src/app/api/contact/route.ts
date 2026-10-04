@@ -3,7 +3,8 @@ import { Resend } from "resend";
 export const runtime = "nodejs";
 
 const MAX_FILES = 5;
-const MAX_TOTAL_SIZE = 15 * 1024 * 1024;
+// Leave room for form fields and multipart boundaries below Vercel's 4.5MB request limit.
+const MAX_TOTAL_SIZE = 4 * 1024 * 1024;
 
 function getTextValue(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error:
-          "Email delivery is not configured yet. Add the Resend API key, sender, and destination address first.",
+          "The enquiry form is temporarily unavailable. Please call Liam on 07485 035381 or email enquiries@lntelectricals.co.uk.",
       },
       { status: 503 },
     );
@@ -84,7 +85,7 @@ export async function POST(request: Request) {
 
   if (totalSize > MAX_TOTAL_SIZE) {
     return Response.json(
-      { error: "Attachments need to stay under 15MB in total." },
+      { error: "Attachments must total 4MB or less. Please remove a file or choose smaller images or videos." },
       { status: 400 },
     );
   }
@@ -119,50 +120,55 @@ export async function POST(request: Request) {
       ? attachments.map((file) => `- ${file.filename}`).join("\n")
       : "- No attachments supplied";
 
-  const resend = new Resend(RESEND_API_KEY);
-  const { error } = await resend.emails.send({
-    attachments,
-    from: CONTACT_FROM_EMAIL,
-    html: `
-      <h2>New website enquiry for L&amp;T Electricals</h2>
-      <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-      <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-      <p><strong>Phone:</strong> ${escapeHtml(phone || "Not supplied")}</p>
-      <p><strong>Area:</strong> ${escapeHtml(area || "Not supplied")}</p>
-      <p><strong>Service:</strong> ${escapeHtml(service || "General enquiry")}</p>
-      <p><strong>Message:</strong></p>
-      <p>${escapeHtml(message).replaceAll("\n", "<br />")}</p>
-      <p><strong>Attachments:</strong></p>
-      <ul>${attachmentSummary}</ul>
-    `,
-    replyTo: email,
-    subject: `L&T Electricals enquiry: ${service || "General enquiry"} from ${name}`,
-    text: `New website enquiry for L&T Electricals
+  try {
+    const resend = new Resend(RESEND_API_KEY);
+    const { error } = await resend.emails.send({
+      attachments,
+      from: CONTACT_FROM_EMAIL,
+      html: `
+        <h2>New website enquiry for L&amp;T Electricals</h2>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Phone:</strong> ${escapeHtml(phone || "Not supplied")}</p>
+        <p><strong>Area:</strong> ${escapeHtml(area || "Not supplied")}</p>
+        <p><strong>Service:</strong> ${escapeHtml(service || "General enquiry")}</p>
+        <p><strong>Message:</strong></p>
+        <p>${escapeHtml(message).replaceAll("\n", "<br />")}</p>
+        <p><strong>Attachments:</strong></p>
+        <ul>${attachmentSummary}</ul>
+      `,
+      replyTo: email,
+      subject: `L&T Electricals enquiry: ${service || "General enquiry"} from ${name}`,
+      text: `New website enquiry for L&T Electricals
 
-Name: ${name}
-Email: ${email}
-Phone: ${phone || "Not supplied"}
-Area: ${area || "Not supplied"}
-Service: ${service || "General enquiry"}
+  Name: ${name}
+  Email: ${email}
+  Phone: ${phone || "Not supplied"}
+  Area: ${area || "Not supplied"}
+  Service: ${service || "General enquiry"}
 
-Message:
-${message}
+  Message:
+  ${message}
 
-Attachments:
-${textSummary}
-`,
-    to: CONTACT_TO_EMAIL,
-  });
+  Attachments:
+  ${textSummary}
+  `,
+      to: CONTACT_TO_EMAIL,
+    });
 
-  if (error) {
-    console.error("Resend contact email failed", error);
-    return Response.json(
-      { error: "The enquiry could not be sent right now." },
-      { status: 502 },
-    );
+    if (error) {
+      console.error("Resend contact email failed", { name: error.name });
+      return Response.json(
+        { error: "The enquiry could not be sent right now." },
+        { status: 502 },
+      );
+    }
+
+    return Response.json({
+      message: "Thanks. Your enquiry has been sent to Liam successfully.",
+    });
+  } catch {
+    console.error("Contact email provider could not be reached");
+    return Response.json({ error: "The enquiry could not be sent right now. Please call Liam or email him directly." }, { status: 502 });
   }
-
-  return Response.json({
-    message: "Thanks. Your enquiry has been sent to Liam successfully.",
-  });
 }

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { business } from "@/lib/business";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/api/",
     },
-    sitemap: "https://lntelectricals.co.uk/sitemap.xml",
+    sitemap: `${business.url}/sitemap.xml`,
   };
 }

@@ -1,167 +1,56 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useState } from "react";
 import { Menu, Phone } from "lucide-react";
-
 import { BrandLogo } from "@/components/brand-logo";
 import { Button, buttonVariants } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { business } from "@/lib/business";
 
 const navItems = [
-  { label: "Liam", href: "#liam" },
-  { label: "Services", href: "#services" },
-  { label: "EICR", href: "#eicr" },
-  { label: "Contact", href: "#contact" },
+  { label: "Meet Liam", href: "/#liam" },
+  { label: "Services", href: "/#services" },
+  { label: "Our work", href: "/#our-work" },
+  { label: "EICR", href: "/eicr" },
+  { label: "Areas", href: "/#areas" },
+  { label: "Reviews", href: "/#reviews" },
+  { label: "Contact", href: "/#contact" },
 ];
 
-function SiteLinks({ className }: { className?: string }) {
-  return navItems.map((item) => (
-    <a
-      key={item.href}
-      href={item.href}
-      className={cn(
-        "text-sm font-medium text-white/74 hover:text-white",
-        className,
-      )}
-    >
-      {item.label}
-    </a>
-  ));
+function SiteLinks({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
+  return navItems.map(item => <Link key={item.href} href={item.href} onClick={onNavigate} className={cn("text-sm font-medium text-white/85 hover:text-[#ffd33d]", className)}>{item.label}</Link>);
 }
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      // Determine if we've scrolled past the threshold
-      setIsScrolled(currentScrollY > 50);
-
-      // Show navbar when scrolling up, hide when scrolling down
-      if (currentScrollY < lastScrollY || currentScrollY < 100) {
-        setIsVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setIsVisible(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  return <>
+    <a href="#main-content" onClick={event => {
+      const main = document.getElementById("main-content");
+      if (main) {
+        event.preventDefault();
+        main.focus({ preventScroll: true });
+        main.scrollIntoView({ block: "start", behavior: "instant" });
       }
-
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
-
-  return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isVisible ? "translate-y-0" : "-translate-y-full",
-      )}
-    >
-      <div className="mx-auto max-w-7xl px-6 pt-6 sm:px-8">
-        <div
-          className={cn(
-            "flex items-center justify-between gap-4 rounded-full border px-4 py-3 shadow-[0_18px_50px_-38px_rgba(0,0,0,0.75)] backdrop-blur-md transition-all duration-300 sm:px-5",
-            isScrolled
-              ? "border-white/8 bg-white/5"
-              : "border-white/12 bg-white/8",
-          )}
-        >
-          <a href="#" aria-label="L&T Electricals home">
-            <BrandLogo />
-          </a>
-
-          <nav className="hidden items-center gap-6 lg:flex">
-            <SiteLinks />
-          </nav>
-
-          <div className="hidden items-center gap-3 lg:flex">
-            <a
-              href="tel:07485035381"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "lg" }),
-                "h-11 rounded-full border-white/14 bg-white/6 px-5 text-white hover:bg-white/12",
-              )}
-            >
-              <Phone className="size-4" />
-              07485 035381
-            </a>
-            <a
-              href="#contact"
-              className={cn(
-                buttonVariants({ size: "lg" }),
-                "h-11 rounded-full bg-[#ffd33d] px-5 text-[var(--brand-navy)] shadow-[0_16px_36px_-20px_rgba(255,211,61,0.7)] hover:bg-[#ffd33d]/90",
-              )}
-            >
-              Book Liam
-            </a>
-          </div>
-
-          <Sheet>
-            <SheetTrigger
-              render={
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-10 rounded-full border-white/12 bg-white/8 text-white lg:hidden"
-                />
-              }
-            >
-              <Menu className="size-5" />
-              <span className="sr-only">Open navigation</span>
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="border-l border-primary/10 bg-[var(--brand-navy)] p-0 text-white"
-            >
-              <SheetHeader className="space-y-3 border-b border-white/10 px-6 py-6">
-                <BrandLogo />
-                <SheetTitle className="text-white">Liam Crooks</SheetTitle>
-                <SheetDescription className="text-white/68">
-                  Award-winning electrician for rewires, upgrades, fault
-                  finding, EICR reports and power improvements.
-                </SheetDescription>
-              </SheetHeader>
-              <div className="flex flex-col gap-2 px-6 py-6">
-                <SiteLinks className="rounded-2xl px-3 py-3 hover:bg-white/6" />
-              </div>
-              <div className="mt-auto space-y-3 px-6 pb-6">
-                <a
-                  href="tel:07485035381"
-                  className={cn(
-                    buttonVariants({ variant: "outline", size: "lg" }),
-                    "h-11 w-full rounded-full border-white/14 bg-white/8 text-white",
-                  )}
-                >
-                  <Phone className="size-4" />
-                  07485 035381
-                </a>
-                <a
-                  href="#contact"
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "h-11 w-full rounded-full bg-[#ffd33d] text-[var(--brand-navy)]",
-                  )}
-                >
-                  Start an enquiry
-                </a>
-              </div>
-            </SheetContent>
-          </Sheet>
+    }} className="fixed top-2 left-2 z-[100] -translate-y-24 rounded-xl bg-[#ffd33d] px-5 py-3 text-[#0c1a4b] focus-visible:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Skip to content</a>
+    <header className="fixed top-0 right-0 left-0 z-50">
+      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-8 sm:pt-6"><div className="flex items-center justify-between gap-3 rounded-full border border-white/15 bg-[#061335]/95 px-4 py-3 shadow-xl backdrop-blur-md sm:px-5">
+        <Link href="/#home" aria-label="L&T Electricals home"><BrandLogo /></Link>
+        <nav aria-label="Main navigation" className="hidden items-center gap-4 lg:flex"><SiteLinks /></nav>
+        <a href={business.phoneHref} className={cn(buttonVariants({ size: "lg" }), "hidden h-11 rounded-full bg-[#ffd33d] px-5 text-[#0c1a4b] hover:bg-[#ffd33d]/90 lg:inline-flex")}><Phone className="size-4" /> 07485 035381</a>
+        <div className="flex items-center gap-2 lg:hidden">
+        <a href={business.phoneHref} aria-label={`Call Liam on ${business.phone}`} className="inline-flex size-10 items-center justify-center rounded-full bg-[#ffd33d] text-[#0c1a4b] hover:bg-[#ffd33d]/90"><Phone className="size-4" /></a>
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+          <SheetTrigger render={<Button variant="outline" size="icon" className="size-10 rounded-full border-white/15 bg-white/8 text-white lg:hidden" />}><Menu className="size-5" /><span className="sr-only">Open navigation</span></SheetTrigger>
+          <SheetContent side="right" className="overflow-y-auto border-l border-white/15 bg-[#0c1a4b] p-0 text-white">
+            <SheetHeader className="space-y-3 border-b border-white/15 px-6 py-6"><BrandLogo /><SheetTitle className="text-white">L&T Electricals</SheetTitle><SheetDescription className="text-white/80">Professional domestic and commercial electrical services. Deal directly with Liam, with over 20 years of experience.</SheetDescription></SheetHeader>
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-2 px-6 py-4"><SiteLinks onNavigate={() => setMenuOpen(false)} className="rounded-2xl px-3 py-3 hover:bg-white/6" /></nav>
+            <div className="mt-auto space-y-3 px-6 pb-6"><a href={business.phoneHref} className={cn(buttonVariants({ size: "lg" }), "h-11 w-full rounded-full bg-[#ffd33d] text-[#0c1a4b] hover:bg-[#ffd33d]/90")}><Phone className="size-4" /> Call Liam</a><Link href="/#contact" onClick={() => setMenuOpen(false)} className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 w-full rounded-full border-white/15 bg-white/6 text-white hover:bg-white/12")}>Let&apos;s talk about your job</Link></div>
+          </SheetContent>
+        </Sheet>
         </div>
-      </div>
+      </div></div>
     </header>
-  );
+  </>;
 }

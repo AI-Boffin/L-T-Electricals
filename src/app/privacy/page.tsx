@@ -1,200 +1,59 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { Footer } from "@/components/footer";
+import { LegalContact, LegalPage, LegalSection } from "@/components/legal-page";
+import { business } from "@/lib/business";
 
-export const metadata = {
+export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy | L&T Electricals",
-  description: "Privacy policy for L&T Electricals - how we collect, use, and protect your data.",
+  description: "How L&T Electricals handles enquiries, contact details, attachments and electrical service records, and how to exercise your privacy rights.",
 };
 
 export default function PrivacyPage() {
-  return (
-    <main className="min-h-screen">
-      <div className="mx-auto max-w-4xl px-6 py-16 sm:px-8 sm:py-24">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm text-[#ffd33d] hover:text-[#ffd33d]/80 mb-8"
-        >
-          <ArrowLeft className="size-4" />
-          Back to Home
-        </Link>
-
-        <h1 className="font-heading text-4xl font-bold text-white sm:text-5xl">
-          Privacy Policy
-        </h1>
-        <p className="mt-4 text-white/60">Last updated: April 2025</p>
-
-        <div className="mt-10 space-y-8 text-white/80 leading-7">
-          <section className="space-y-4">
-            <h2 className="font-heading text-2xl font-semibold text-white">
-              1. Introduction
-            </h2>
-            <p>
-              L&T Electricals (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) is committed to protecting your privacy.
-              This Privacy Policy explains how we collect, use, disclose, and safeguard your information
-              when you use our services or visit our website.
-            </p>
-            <p>
-              We believe in being <span className="text-[#ffd33d] font-semibold">honest</span> and transparent
-              about how we handle your personal data, providing <span className="text-[#ffd33d] font-semibold">reliable</span> protection
-              of your information.
-            </p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="font-heading text-2xl font-semibold text-white">
-              2. Information We Collect
-            </h2>
-            <p>We may collect the following types of information:</p>
-            <h3 className="font-semibold text-white mt-4">Personal Information</h3>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>Name and contact details (phone number, email address)</li>
-              <li>Property address where work is to be carried out</li>
-              <li>Payment information for invoicing purposes</li>
-              <li>Photographs or videos you provide of electrical issues</li>
-              <li>Communication records (emails, messages, call notes)</li>
-            </ul>
-            <h3 className="font-semibold text-white mt-4">Technical Information</h3>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>IP address and browser type when visiting our website</li>
-              <li>Device information and operating system</li>
-              <li>Pages visited and time spent on our website</li>
-            </ul>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="font-heading text-2xl font-semibold text-white">
-              3. How We Use Your Information
-            </h2>
-            <p>We use the information we collect to:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>Provide and deliver our electrical services</li>
-              <li>Communicate with you about appointments and quotations</li>
-              <li>Process payments and send invoices</li>
-              <li>Respond to your enquiries and provide customer support</li>
-              <li>Comply with legal obligations and maintain records</li>
-              <li>Improve our services and website experience</li>
-              <li>Send you relevant updates about our services (with your consent)</li>
-            </ul>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="font-heading text-2xl font-semibold text-white">
-              4. Legal Basis for Processing
-            </h2>
-            <p>We process your personal data on the following legal bases:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Contract:</strong> To fulfil our contractual obligations when providing services</li>
-              <li><strong>Legal obligation:</strong> To comply with legal requirements (e.g., tax records, electrical certifications)</li>
-              <li><strong>Legitimate interests:</strong> To operate our business effectively and improve our services</li>
-              <li><strong>Consent:</strong> Where you have given explicit consent for specific purposes</li>
-            </ul>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="font-heading text-2xl font-semibold text-white">
-              5. Data Sharing
-            </h2>
-            <p>We do not sell your personal information. We may share your data with:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>Building Control or local authorities (for required notifications)</li>
-              <li>Certification bodies (for electrical compliance certificates)</li>
-              <li>Our accountant or bookkeeper (for financial records)</li>
-              <li>Insurance providers (in the event of a claim)</li>
-              <li>Legal advisors (if required for legal proceedings)</li>
-            </ul>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="font-heading text-2xl font-semibold text-white">
-              6. Data Retention
-            </h2>
-            <p>
-              We retain your personal information for as long as necessary to fulfil the purposes for which
-              it was collected, including:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>Customer records: 6 years after the last transaction (for tax purposes)</li>
-              <li>Electrical certificates and reports: Indefinitely (as required by regulations)</li>
-              <li>Enquiry data: 2 years if no work is carried out</li>
-              <li>Website analytics: 26 months</li>
-            </ul>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="font-heading text-2xl font-semibold text-white">
-              7. Your Rights
-            </h2>
-            <p>Under UK GDPR, you have the following rights:</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Access:</strong> Request a copy of your personal data</li>
-              <li><strong>Rectification:</strong> Request correction of inaccurate data</li>
-              <li><strong>Erasure:</strong> Request deletion of your data (where applicable)</li>
-              <li><strong>Restriction:</strong> Request limitation of processing</li>
-              <li><strong>Portability:</strong> Request transfer of your data</li>
-              <li><strong>Objection:</strong> Object to processing based on legitimate interests</li>
-              <li><strong>Withdraw consent:</strong> Withdraw consent at any time where processing is based on consent</li>
-            </ul>
-            <p>
-              To exercise any of these rights, please contact us using the details below.
-            </p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="font-heading text-2xl font-semibold text-white">
-              8. Data Security
-            </h2>
-            <p>
-              We implement appropriate technical and organisational measures to protect your personal data
-              against unauthorised access, alteration, disclosure, or destruction. This includes secure
-              storage of physical documents and password protection for digital records.
-            </p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="font-heading text-2xl font-semibold text-white">
-              9. Third-Party Links
-            </h2>
-            <p>
-              Our website may contain links to third-party websites. We are not responsible for the privacy
-              practices of these external sites and encourage you to read their privacy policies.
-            </p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="font-heading text-2xl font-semibold text-white">
-              10. Changes to This Policy
-            </h2>
-            <p>
-              We may update this Privacy Policy from time to time. Any changes will be posted on this page
-              with an updated revision date.
-            </p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="font-heading text-2xl font-semibold text-white">
-              11. Contact Us
-            </h2>
-            <p>
-              If you have any questions about this Privacy Policy or wish to exercise your rights, please contact us:
-            </p>
-            <ul className="space-y-2">
-              <li>Phone: 07485 035381</li>
-              <li>Email: enquiries@lntelectricals.co.uk</li>
-              <li>Location: Darwen, Lancashire</li>
-            </ul>
-            <p className="mt-4">
-              You also have the right to lodge a complaint with the Information Commissioner&apos;s Office (ICO)
-              if you believe your data has been handled inappropriately. Visit{" "}
-              <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" className="text-[#ffd33d] hover:underline">
-                ico.org.uk
-              </a>{" "}
-              for more information.
-            </p>
-          </section>
-        </div>
-      </div>
-      <Footer />
-    </main>
-  );
+  return <LegalPage title="Privacy Policy" path="/privacy" intro="How we use your information when you contact Liam, use this website or arrange electrical work.">
+    <LegalSection title="1. Who is responsible for your information?">
+      <p>L&amp;T Electricals is run by {business.owner}, based in Darwen, Lancashire. L&amp;T Electricals is responsible for deciding how your personal information is used for enquiries and electrical services (the data controller).</p>
+      <LegalContact />
+    </LegalSection>
+    <LegalSection title="2. What information do we collect?">
+      <ul>
+        <li><strong>Website enquiries:</strong> your name, email address, project details and selected service. Your phone number, postcode or area, and attachments are optional. The form accepts up to five image or video files, with a combined limit of 4MB.</li>
+        <li><strong>Calls, emails and jobs:</strong> information you provide, such as contact details, the property address, access arrangements, quotations, correspondence, invoices, payment records and electrical certificates or reports where relevant.</li>
+        <li><strong>Technical information:</strong> hosting and email providers may process connection and delivery information, such as IP addresses, request times and email delivery logs, to operate and protect their services.</li>
+      </ul>
+      <p>The website has no online payment checkout and does not ask for card details. It has no visitor analytics or advertising tracking installed. See our <Link href="/cookies">cookie policy</Link>.</p>
+      <p>Please share only information needed for the job. Avoid including payment details, identity documents or unrelated people in your message, photos or videos.</p>
+    </LegalSection>
+    <LegalSection title="3. Why do we use it, and on what basis?">
+      <ul>
+        <li><strong>Steps towards a contract and performing a contract:</strong> to discuss work you request, prepare a quotation, arrange appointments and deliver agreed electrical services.</li>
+        <li><strong>Legitimate interests:</strong> to answer general enquiries and business contacts, manage correspondence, keep relevant job records, protect the website and deal with complaints or claims. These interests must be balanced against your rights.</li>
+        <li><strong>Legal obligations:</strong> to retain required financial records and meet applicable electrical certification or notification duties.</li>
+      </ul>
+      <p>The required form fields let us understand and respond to your enquiry; without them the form cannot be submitted. Optional information can help us assess the work. Submitting an enquiry does not subscribe you to marketing. This website has no newsletter sign-up or automated marketing list.</p>
+    </LegalSection>
+    <LegalSection title="4. How do enquiries reach us, and who receives them?">
+      <p>The form sends your details and any attachments to our website server. The server uses Resend to email the enquiry to <a href={business.emailHref}>{business.email}</a>, with your email address used as the reply address. Attachments are included in that email; they are not published on the website.</p>
+      <p>The website does not maintain a separate enquiry database or file-upload gallery. Copies may remain in the email delivery service, our mailbox and relevant provider backups or logs.</p>
+      <p>Information may be accessed by Liam and authorised staff handling enquiries and jobs, and by our hosting and email providers as needed to operate these services. For electrical work, relevant information may also be shared with certification bodies, Building Control, accountants, insurers or legal advisers when necessary. We do not sell your personal information.</p>
+    </LegalSection>
+    <LegalSection title="5. Processing outside the UK">
+      <p>Resend is operated by Plus Five Five, Inc. Its <a href="https://resend.com/legal/dpa" target="_blank" rel="noopener noreferrer">Data Processing Addendum</a> states that its primary processing operations are in the United States and provides contractual safeguards for UK transfers, including standard contractual clauses with the UK Addendum. Its providers are listed in its <a href="https://resend.com/legal/subprocessors" target="_blank" rel="noopener noreferrer">subprocessor list</a>.</p>
+      <p>Other hosting or mailbox providers may also process information outside the UK depending on their service arrangements. Contact Liam for details of the providers and safeguards applicable to your information.</p>
+    </LegalSection>
+    <LegalSection title="6. How long is information kept?">
+      <p>Retention depends on why a record is needed. Enquiries that do not lead to work are kept only while needed to respond, discuss a quotation or resolve related issues. For completed jobs, the relevant accounting requirements, certification needs and time limits for complaints or claims determine how long records are needed.</p>
+      <p>Electrical reports are not automatically kept forever. Unnecessary personal details and attachments should be removed when no longer needed. The website does not automatically delete messages from our mailbox or the email provider; these records need to be managed separately. Provider logs and backups are subject to their own retention arrangements. Contact Liam about a particular record or to request deletion.</p>
+    </LegalSection>
+    <LegalSection title="7. Your rights and complaints">
+      <p>Depending on the circumstances, you can ask to access or correct your information, have it deleted, restrict its use, or receive transferable data. Where processing relies on consent, you can withdraw it. Some rights have exceptions, including where records must be kept by law.</p>
+      <p><strong>Your right to object:</strong> you can object to our use of your information based on legitimate interests. Contact Liam to explain your circumstances so that we can consider the objection.</p>
+      <p>Contact Liam using the details above. We may need to verify your identity. Requests are normally answered within one month, subject to any permitted extension. We do not use your information for automated decisions with legal or similarly significant effects.</p>
+      <p>Please contact us if you have a concern. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">Information Commissioner&apos;s Office (ICO)</a>.</p>
+    </LegalSection>
+    <LegalSection title="8. External websites and updates">
+      <p>Google review and Facebook links take you to external websites, which handle information under their own policies. They are links rather than embedded social feeds on this site.</p>
+      <p>We update this notice when the website or our handling of information changes. The date above identifies the latest revision.</p>
+    </LegalSection>
+  </LegalPage>;
 }

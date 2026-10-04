@@ -156,7 +156,7 @@
 
 @layer utilities {
   .section-label {
-    color: var(--brand-blue);
+    color: var(--brand-yellow);
     font-family: var(--font-heading);
     font-size: 0.85rem;
     font-weight: 600;

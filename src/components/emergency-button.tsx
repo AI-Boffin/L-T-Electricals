@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { business } from "@/lib/business";
 
 type SubmissionState = {
   message: string;
@@ -155,13 +156,13 @@ export function EmergencyButton({ className }: { className?: string }) {
                   {state.message}
                 </div>
                 <a
-                  href="tel:07485035381"
+                  href={business.phoneHref}
                   className={cn(
                     buttonVariants({ size: "lg" }),
                     "h-11 w-full rounded-full bg-[#ffd33d] text-[var(--brand-navy)] hover:bg-[#ffd33d]/90",
                   )}
                 >
-                  Or call Liam now: 07485 035381
+                  Or call Liam now: {business.phone}
                 </a>
                 <Button
                   type="button"
@@ -238,7 +239,7 @@ export function EmergencyButton({ className }: { className?: string }) {
                 <p className="text-center text-xs text-white/55">
                   Or call directly:{" "}
                   <a
-                    href="tel:07485035381"
+                    href={business.phoneHref}
                     className="font-semibold text-[#ffd33d] hover:underline"
                   >
                     07485 035381
