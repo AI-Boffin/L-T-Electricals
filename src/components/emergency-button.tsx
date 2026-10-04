@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { MessageCircle, X } from "lucide-react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -23,21 +24,41 @@ export function EmergencyButton({ className }: { className?: string }) {
     type: "idle",
   });
   const nameRef = useRef<HTMLInputElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
+    const trigger = triggerRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     nameRef.current?.focus();
 
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        setState({ message: "", type: "idle" });
+      }
+      if (event.key === "Tab") {
+        const controls = dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled)');
+        if (!controls?.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     }
     window.addEventListener("keydown", onKey);
 
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKey);
+      trigger?.focus();
     };
   }, [isOpen]);
 
@@ -98,7 +119,11 @@ export function EmergencyButton({ className }: { className?: string }) {
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? "emergency-dialog" : undefined}
         onClick={() => setIsOpen(true)}
         className={cn(
           buttonVariants({ variant: "outline", size: "lg" }),
@@ -110,8 +135,9 @@ export function EmergencyButton({ className }: { className?: string }) {
         <MessageCircle className="size-4" />
       </button>
 
-      {isOpen && (
+      {isOpen && createPortal(
         <div
+          id="emergency-dialog"
           role="dialog"
           aria-modal="true"
           aria-labelledby="emergency-title"
@@ -123,7 +149,7 @@ export function EmergencyButton({ className }: { className?: string }) {
             aria-hidden="true"
           />
 
-          <div className="relative w-full max-w-md rounded-[1.75rem] border border-[#ef4444]/30 bg-[#0c1a4b] p-6 text-white shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] sm:p-7">
+          <div ref={dialogRef} className="relative max-h-[calc(100dvh-3rem)] w-full max-w-md overflow-y-auto rounded-[1.75rem] border border-[#ef4444]/30 bg-[#0c1a4b] p-6 text-white shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] sm:p-7">
             <button
               type="button"
               onClick={close}
@@ -143,8 +169,8 @@ export function EmergencyButton({ className }: { className?: string }) {
               Send Liam an alert and he&apos;ll call you back.
             </h2>
             <p className="mt-3 text-sm leading-6 text-white/70">
-              Drop your name and the best number to reach you on. Liam gets the
-              alert straight away.
+              Send your name and callback number. Your request is emailed to Liam.
+              For urgent help, call him directly on {business.phone}.
             </p>
 
             {state.type === "success" ? (
@@ -248,7 +274,8 @@ export function EmergencyButton({ className }: { className?: string }) {
               </form>
             )}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

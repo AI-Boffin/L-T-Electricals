@@ -18,6 +18,7 @@ export default function PrivacyPage() {
     <LegalSection title="2. What information do we collect?">
       <ul>
         <li><strong>Website enquiries:</strong> your name, email address, project details and selected service. Your phone number, postcode or area, and attachments are optional. The form accepts up to five image or video files, with a combined limit of 4MB.</li>
+        <li><strong>Emergency callback requests:</strong> your name, callback number and any optional note. These details are emailed to Liam through the same email delivery service.</li>
         <li><strong>Calls, emails and jobs:</strong> information you provide, such as contact details, the property address, access arrangements, quotations, correspondence, invoices, payment records and electrical certificates or reports where relevant.</li>
         <li><strong>Technical information:</strong> hosting and email providers may process connection and delivery information, such as IP addresses, request times and email delivery logs, to operate and protect their services.</li>
       </ul>

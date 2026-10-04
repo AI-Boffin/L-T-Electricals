@@ -26,6 +26,7 @@ const eicr = readFileSync(join(root, ".next/server/app/eicr.html"), "utf8");
 const visibleText = html => decode(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, " ").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ");
 const schemas = html => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
 const homeText = visibleText(home);
+assert.ok(homeText.includes("Emergency call out"), "Emergency contact button missing from homepage");
 
 for (const name of expectedServices) assert.ok(homeText.includes(name), `Service missing from visible homepage: ${name}`);
 for (const area of ["Blackburn", "Darwen", "Accrington", "Great Harwood"]) assert.ok(homeText.includes(area), `Missing service area: ${area}`);
@@ -113,4 +114,41 @@ const unavailable = await submit();
 assert.equal(unavailable.status, 503);
 assert.ok((await unavailable.json()).error.includes("07485 035381"));
 console.log("PASS: enquiry recipient, sender, reply-to, attachments, escaping, validation, spam trap and provider failure handling");
+
+// Exercise the restored emergency handler with the same fake provider: no real alert is sent.
+const emergencySource = readFileSync(join(root, "src/app/api/emergency/route.ts"), "utf8");
+const emergencyCompiled = ts.transpileModule(emergencySource, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+const emergencyEnv = { ...env, RESEND_API_KEY: "fake-key" };
+const emergencySandbox = { ...sandbox, exports: {}, process: { env: emergencyEnv } };
+vm.runInNewContext(emergencyCompiled, emergencySandbox, { filename: "emergency-route.mock.cjs" });
+const emergencyRequest = (payload, raw = false) => emergencySandbox.exports.POST(new Request("http://localhost/api/emergency", {
+  method: "POST", headers: { "Content-Type": "application/json" }, body: raw ? payload : JSON.stringify(payload),
+}));
+const callback = { name: "Callback <script>", phone: "07485 035381", note: "Tripping circuit <b>details</b>\nPlease call back." };
+providerMode = "success";
+assert.equal((await emergencyRequest(callback)).status, 200);
+const alert = sent.at(-1);
+assert.equal(alert.to, emergencyEnv.CONTACT_TO_EMAIL);
+assert.equal(alert.from, emergencyEnv.CONTACT_FROM_EMAIL);
+assert.equal(alert.headers.Importance, "high");
+assert.equal(alert.headers["X-Priority"], "1");
+assert.ok(alert.subject.startsWith("EMERGENCY CALL OUT"));
+assert.ok(alert.html.includes("tel:07485035381"));
+assert.ok(alert.html.includes("&lt;script&gt;"));
+assert.ok(!alert.html.includes("<b>details</b>"));
+const alertsBeforeValidation = sent.length;
+for (const invalid of [null, [], { ...callback, name: "" }, { ...callback, phone: "+++++++" }]) {
+  assert.equal((await emergencyRequest(invalid)).status, 400);
+}
+assert.equal((await emergencyRequest("invalid-json", true)).status, 400);
+assert.equal(sent.length, alertsBeforeValidation, "Invalid callbacks must not reach the provider");
+providerMode = "reject";
+assert.equal((await emergencyRequest(callback)).status, 502);
+providerMode = "throw";
+const emergencyFailure = await emergencyRequest(callback);
+assert.equal(emergencyFailure.status, 502);
+assert.ok((await emergencyFailure.json()).error.includes("07485 035381"));
+delete emergencyEnv.RESEND_API_KEY;
+assert.equal((await emergencyRequest(callback)).status, 503);
+console.log("PASS: emergency callback recipient, sender, priority headers, details, validation and delivery failure fallback");
 console.log("No emails sent during these checks.");

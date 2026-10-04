@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Award, CheckCircle2, MapPin, Phone, Mail, Zap } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
+import { EmergencyButton } from "@/components/emergency-button";
 import { EnquirySteps } from "@/components/enquiry-steps";
 import { GoogleReviewBadge, GoogleReviewsSection } from "@/components/google-reviews";
 import { Footer } from "@/components/footer";
@@ -69,6 +70,7 @@ export default function Home() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a href="#contact" className={cn(buttonVariants({ size: "lg" }), primaryButton)}>Let&apos;s talk about your job <ArrowRight className="size-4 shrink-0" /></a>
                 <a href={business.phoneHref} className={cn(buttonVariants({ variant: "outline", size: "lg" }), secondaryButton)}><Phone className="size-4" /> Call Liam</a>
+                <EmergencyButton className="border-[#ff8a8a]/55 bg-[#ef4444] font-semibold text-white hover:border-[#ffb3b3]/70 hover:bg-[#dc2626]" />
               </div>
               <p className="mt-6 text-sm leading-7 text-white/80">Professional service. Quality workmanship. A friendly, personal approach.</p>
               <div className="mt-8 grid gap-3 sm:grid-cols-3">
