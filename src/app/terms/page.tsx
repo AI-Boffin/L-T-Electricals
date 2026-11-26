@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
+import { business } from "@/lib/business";
 import { LegalContact, LegalPage, LegalSection } from "@/components/legal-page";
-import { coverage, services } from "@/lib/services";
+import { coverage, evChargingService, services } from "@/lib/services";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
-  title: "Terms & Conditions | L&T Electricals",
-  description: "Information about L&T Electricals quotations, electrical services, payment, workmanship, consumer cancellation rights and complaints.",
+  title: "Terms & Conditions | L&T Electrical Solutions Ltd",
+  description: "Information about L&T Electrical Solutions Ltd quotations, electrical services, payment, workmanship, consumer cancellation rights and complaints.",
 };
 
 export default function TermsPage() {
   return <LegalPage title="Terms & Conditions" path="/terms" intro="Information about discussing and arranging electrical work with Liam. Your written quotation or job agreement sets out the details of your particular project.">
-    <LegalSection title="1. About L&T Electricals and website enquiries">
-      <p>L&amp;T Electricals is operated by Liam Crooks and provides domestic and commercial electrical services across {coverage}.</p>
+    <LegalSection title="1. About L&T Electrical Solutions Ltd and website enquiries">
+      <p>L&amp;T Electrical Solutions Ltd (company number {business.companyNumber}) provides domestic and commercial electrical services across {coverage}.</p>
       <p>Sending the website form is an enquiry, not an order, payment or confirmed booking. The form&apos;s success message reports that our email service has accepted the enquiry; it does not confirm a price, appointment or response time. The work, price and timing need to be agreed with Liam.</p>
       <LegalContact />
     </LegalSection>
     <LegalSection title="2. Electrical services and scope of work">
       <p>Our services include:</p>
-      <ul>{services.flatMap(service => service.items).map(item => <li key={item}>{item}</li>)}</ul>
+      <ul>{[...services, evChargingService].flatMap(service => service.items).map(item => <li key={item}>{item}</li>)}</ul>
       <p>The agreed quotation or job description identifies what is included, any inspection limitations, materials and relevant access requirements. An EICR records the condition of the installation inspected and tested; it does not include remedial work unless that work is separately agreed.</p>
     </LegalSection>
     <LegalSection title="3. Quotations, prices and changes">

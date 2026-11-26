@@ -5,14 +5,14 @@ import { business } from "@/lib/business";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
-  title: "Privacy Policy | L&T Electricals",
-  description: "How L&T Electricals handles enquiries, contact details, attachments and electrical service records, and how to exercise your privacy rights.",
+  title: "Privacy Policy | L&T Electrical Solutions Ltd",
+  description: "How L&T Electrical Solutions Ltd handles enquiries, contact details, attachments and electrical service records, and how to exercise your privacy rights.",
 };
 
 export default function PrivacyPage() {
   return <LegalPage title="Privacy Policy" path="/privacy" intro="How we use your information when you contact Liam, use this website or arrange electrical work.">
     <LegalSection title="1. Who is responsible for your information?">
-      <p>L&amp;T Electricals is run by {business.owner}, based in Darwen, Lancashire. L&amp;T Electricals is responsible for deciding how your personal information is used for enquiries and electrical services (the data controller).</p>
+      <p>L&amp;T Electrical Solutions Ltd is run by {business.owner}, based in Darwen, Lancashire. L&amp;T Electrical Solutions Ltd is responsible for deciding how your personal information is used for enquiries and electrical services (the data controller).</p>
       <LegalContact />
     </LegalSection>
     <LegalSection title="2. What information do we collect?">

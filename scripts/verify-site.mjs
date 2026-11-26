@@ -32,7 +32,7 @@ for (const name of expectedServices) assert.ok(homeText.includes(name), `Service
 for (const area of ["Blackburn", "Darwen", "Accrington", "Great Harwood"]) assert.ok(homeText.includes(area), `Missing service area: ${area}`);
 assert.equal((home.match(/<h1\b/g) || []).length, 1, "Homepage must have one primary heading");
 assert.equal((eicr.match(/<h1\b/g) || []).length, 1, "EICR page must have one primary heading");
-assert.ok(/<title>Local Electrician Blackburn &amp; Darwen \| L&amp;T Electricals<\/title>/.test(home), "Incorrect homepage title");
+assert.ok(/<title>Local Electrician Blackburn &amp; Darwen \| L&amp;T Electrical Solutions Ltd<\/title>/.test(home), "Incorrect homepage title");
 assert.ok(/rel="canonical" href="https:\/\/lntelectricals.co.uk\/?"/.test(home), "Incorrect homepage canonical URL");
 assert.ok(/rel="canonical" href="https:\/\/lntelectricals.co.uk\/eicr"/.test(eicr), "Incorrect EICR canonical URL");
 assert.ok(/property="og:image"/.test(home) && /opengraph-image/.test(home), "Missing social sharing image");
@@ -61,7 +61,7 @@ class FakeResend {
     return { data: { id: "test-only-no-email-sent" }, error: null };
   } };
 }
-const env = { RESEND_API_KEY: "fake-key", CONTACT_FROM_EMAIL: "L&T Electricals <website@send.lntelectricals.co.uk>", CONTACT_TO_EMAIL: "enquiries@lntelectricals.co.uk" };
+const env = { RESEND_API_KEY: "fake-key", CONTACT_FROM_EMAIL: "L&T Electrical Solutions Ltd <website@send.lntelectricals.co.uk>", CONTACT_TO_EMAIL: "enquiries@lntelectricals.co.uk" };
 const sandbox = { exports: {}, require: name => { assert.equal(name, "resend"); return { Resend: FakeResend }; }, process: { env }, Request, Response, FormData, File, Buffer, console: { error() {} } };
 vm.runInNewContext(compiled, sandbox, { filename: "contact-route.mock.cjs" });
 const submit = async (overrides = {}, attachment) => {

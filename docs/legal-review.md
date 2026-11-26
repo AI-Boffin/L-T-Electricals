@@ -2,7 +2,8 @@
 
 Reviewed against the current website code on 1 October 2026. These checks concern real business operations that cannot be established from the website repository. Website changes are not yet published.
 
-- Confirm the legal trader: the website currently names Liam Crooks operating L&T Electricals. Supply the correct legal status, geographic trading/correspondence address, and any company registration or VAT details that apply. Put the required trader information on the site and in quotations/contracts; a town name alone is not a complete business address.
+- The company name, number and registered office were checked against [Companies House](https://find-and-update.company-information.service.gov.uk/company/17554944) on 26 November 2026 and appear on the site. The owner uses the same address for the business and correspondence.
+- Confirmed on 26 November 2026 that the company is not VAT registered.
 - Confirm the existing 12-month workmanship guarantee, 30-day quotation validity, payment on completion and availability of bank transfer, cash and card. These existing commitments have been retained, not newly invented. Confirm any deposits or staged payment terms in each job agreement.
 - Confirm current insurance, certification and notification arrangements. The revised site invites customers to ask for insurance information rather than asserting unverified coverage.
 - Confirm who can access the enquiry inbox, its provider, production hosting provider and their log/backup arrangements. The application emails enquiries and attachments through Resend; there is no enquiry database or persistent upload gallery in the code. A hosting platform may independently retain logs or impose upload limits.

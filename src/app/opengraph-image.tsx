@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { business } from "@/lib/business";
 
-export const alt = "L&T Electricals — Electrical work done properly. Local electrician in Blackburn, Darwen, Accrington and Great Harwood.";
+export const alt = "L&T Electrical Solutions Ltd — Electrical work done properly. Local electrician in Blackburn, Darwen, Accrington and Great Harwood.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -18,7 +18,7 @@ export default function OpenGraphImage() {
       <div style={{ display: "flex", flexDirection: "column" }}>
         <span style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.08 }}>Electrical work</span>
         <span style={{ fontSize: 80, fontWeight: 700, lineHeight: 1.08, color: "#ffd33d" }}>done properly.</span>
-        <span style={{ marginTop: 24, fontSize: 26 }}>Rewires · EICRs · Lighting · Consumer units · Small jobs</span>
+        <span style={{ marginTop: 24, fontSize: 26 }}>Soffit lighting · Home EV chargers · Rewires · EICRs</span>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 15, borderTop: "1px solid #ffffff40", paddingTop: 24 }}>
         <span style={{ fontSize: 24 }}>Blackburn · Darwen · Accrington · Great Harwood</span>

@@ -24,12 +24,12 @@ export function GoogleReviewsSection() {
             <ReviewStars className="mt-5 text-[#e3a008]" />
             <p className="mt-4 font-heading text-xl font-semibold">5 stars on Google</p>
             <p className="mt-2 text-sm font-medium">{snapshot.countLabel}</p>
-            <p className="mt-5 border-t border-[#0c1a4b]/10 pt-4 text-xs leading-5 text-[#0c1a4b]/70">Rating checked <time dateTime={snapshot.checkedAt}>{snapshot.checkedLabel}</time>.<br />See Google for the latest rating and reviews.</p>
+            <p className="mt-5 border-t border-[#0c1a4b]/10 pt-4 text-xs leading-5 text-[#0c1a4b]/70">Last updated <time dateTime={snapshot.updatedAt}>{snapshot.updatedLabel}</time>.<br />See Google for the latest rating and reviews.</p>
           </div>
           <div>
             <p className="section-label">Real feedback from our customers</p>
             <h2 id="google-reviews-title" className="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">Read our reviews.<br /><span className="text-[#ffd33d]">Share your experience.</span></h2>
-            <p className="mt-5 max-w-2xl text-base leading-8 text-white/85">Choosing an electrician? See what customers say about their experience with Liam and L&amp;T Electricals.</p>
+            <p className="mt-5 max-w-2xl text-base leading-8 text-white/85">Choosing an electrician? See what customers say about their experience with Liam and L&amp;T Electrical Solutions Ltd.</p>
             <p className="mt-3 max-w-2xl text-base leading-8 text-white/85">Already had work done by Liam? We welcome your honest feedback. Your review helps other local customers decide who to call.</p>
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
               <a href={business.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[#ffd33d] px-5 py-3 text-center text-sm font-semibold text-[#0c1a4b] transition-colors hover:bg-[#ffe16d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd33d]">Read Google reviews <ExternalLink aria-hidden="true" className="size-4 shrink-0" /></a>

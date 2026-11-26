@@ -1,17 +1,8 @@
-import { Zap } from "lucide-react";
-
+import Image from "next/image";
+import { business } from "@/lib/business";
 import { cn } from "@/lib/utils";
 
 export function BrandLogo({ className }: { className?: string }) {
-  return (
-    <span className={cn("brand-logo-shell", className)} aria-label="L&T Electricals">
-      <span className="brand-logo-mark">
-        <Zap className="size-5 fill-white text-white" />
-      </span>
-      <span className="brand-logo-type">
-        <span className="brand-logo-primary">L&amp;T</span>
-        <span className="brand-logo-secondary">Electricals</span>
-      </span>
-    </span>
-  );
+  return <Image src="/images/company-wordmark.webp" alt={business.name} width={909} height={182}
+    sizes="180px" className={cn("h-auto w-40 rounded-lg bg-white px-3 py-2 sm:w-44", className)} />;
 }

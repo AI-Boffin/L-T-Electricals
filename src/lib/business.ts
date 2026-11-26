@@ -1,5 +1,8 @@
 export const business = {
-  name: "L&T Electricals",
+  name: "L&T Electrical Solutions Ltd",
+  companyNumber: "17554944",
+  registeredOffice: "29 Sandon Street, Darwen, BB3 3DB, United Kingdom",
+  registrationJurisdiction: "England and Wales",
   owner: "Liam Crooks",
   url: "https://lntelectricals.co.uk",
   phone: "07485 035381",
@@ -12,15 +15,13 @@ export const business = {
   googleWriteReviewUrl: "https://www.google.com/search?q=L%26T+Electricals+Darwen+reviews#lrd=0x8959318e75f88dc3:0xa0ceb3cfbec777f5,3,,,,",
 };
 
-// Manually checked on the business's Google listing. Keep the date with the
-// rating so visitors can distinguish this snapshot from Google's live figures.
+// Manually updated from the review figures supplied for the site.
 export const googleReviewSnapshot = {
   rating: "5.0",
-  reviewCount: 69,
-  countLabel: "Over 60 Google reviews",
-  checkedAt: "2026-10-03",
-  checkedLabel: "3 October 2026",
+  countLabel: "Over 70 Google reviews",
+  updatedAt: "2026-11-26",
+  updatedLabel: "26 November 2026",
 };
 
-export const homeTitle = "Local Electrician Blackburn & Darwen | L&T Electricals";
-export const homeDescription = "Liam provides rewires, EICRs, lighting and EV charger installation across Blackburn, Darwen, Accrington and Great Harwood. Over 20 years’ experience.";
+export const homeTitle = "Local Electrician Blackburn & Darwen | L&T Electrical Solutions Ltd";
+export const homeDescription = "Local electrician for soffit lighting, home EV chargers, rewires and EICRs in Blackburn, Darwen, Accrington and Great Harwood. Discuss your project with Liam.";

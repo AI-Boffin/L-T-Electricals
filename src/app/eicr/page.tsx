@@ -11,12 +11,12 @@ import { business } from "@/lib/business";
 import { coverage, services, serviceAreas, eicrService as service } from "@/lib/services";
 
 export function generateMetadata(): Metadata {
-  const title = service.seoTitle ?? `${service.title} Blackburn & Surrounding Areas | L&T Electricals`;
+  const title = service.seoTitle ?? `${service.title} Blackburn & Surrounding Areas | L&T Electrical Solutions Ltd`;
   const description = "Domestic, commercial and landlord EICRs in Blackburn, Darwen, Accrington and Great Harwood. Electrical inspection and testing with clear advice from Liam.";
   const url = "/eicr";
   return {
     title, description, alternates: { canonical: url },
-    openGraph: { title, description, url, images: [{ url: service.image, alt: service.imageAlt }], type: "website", locale: "en_GB", siteName: "L&T Electricals" },
+    openGraph: { title, description, url, images: [{ url: service.image, alt: service.imageAlt }], type: "website", locale: "en_GB", siteName: "L&T Electrical Solutions Ltd" },
     twitter: { card: "summary_large_image", title, description, images: [service.image] },
   };
 }

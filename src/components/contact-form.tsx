@@ -19,6 +19,7 @@ const SERVICE_OPTIONS = [
   "Consumer Unit",
   "EV Charger Installation",
   "Indoor / Outdoor Lighting",
+  "Soffit Lighting",
   "Sockets / Switches",
   "Small Electrical Job",
 ];

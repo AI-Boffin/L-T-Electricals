@@ -78,7 +78,7 @@ export async function POST(request: Request) {
         <p><strong>Callback number:</strong> <a href="tel:${escapeHtml(phoneDigits)}">${escapeHtml(phone)}</a></p>
         ${note ? `<p><strong>Note:</strong> ${escapeHtml(note).replaceAll("\n", "<br />")}</p>` : ""}
         <p><strong>Submitted:</strong> ${escapeHtml(submittedAt)}</p>
-        <p style="margin-top:16px;color:#555;">Sent automatically from ltelectricals website.</p>
+        <p style="margin-top:16px;color:#555;">Sent automatically from the L&T Electrical Solutions Ltd website.</p>
       `,
       subject: `EMERGENCY CALL OUT - ${name} - ${phone}`,
       text: `EMERGENCY CALL OUT REQUEST
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
   ${note ? `Note: ${note}\n` : ""}
   Submitted: ${submittedAt}
 
-  Sent automatically from ltelectricals website.
+  Sent automatically from the L&T Electrical Solutions Ltd website.
   `,
       to: CONTACT_TO_EMAIL,
     });

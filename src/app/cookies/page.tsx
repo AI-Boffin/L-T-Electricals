@@ -4,8 +4,8 @@ import { LegalContact, LegalPage, LegalSection } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/cookies" },
-  title: "Cookie Policy | L&T Electricals",
-  description: "Information about cookies and browser storage on the L&T Electricals website. No visitor analytics or advertising tracking is installed.",
+  title: "Cookie Policy | L&T Electrical Solutions Ltd",
+  description: "Information about cookies and browser storage on the L&T Electrical Solutions Ltd website. No visitor analytics or advertising tracking is installed.",
 };
 
 export default function CookiesPage() {

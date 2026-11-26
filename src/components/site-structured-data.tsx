@@ -10,9 +10,10 @@ export function SiteStructuredData() {
       {
         "@type": "Electrician", "@id": electricianId,
         name: business.name, url: business.url,
+        legalName: business.name, identifier: business.companyNumber,
         telephone: business.internationalPhone, email: business.email,
-        logo: `${business.url}/images/logo.png`,
-        image: [`${business.url}/images/liam-kian-awards-2026.png`, `${business.url}/images/house-lighting-night.png`, `${business.url}/images/ev-charger-easee.png`],
+        logo: `${business.url}/images/company-wordmark.webp`,
+        image: [`${business.url}/images/liam-kian-awards-2026.png`, `${business.url}/images/soffit-lighting-at-night.jpeg`, `${business.url}/images/lt%20car%20charger%201.jpeg`],
         description: `Professional domestic and commercial electrical services across ${coverage}. Run by Liam with over 20 years of electrical experience.`,
         address: { "@type": "PostalAddress", addressLocality: "Darwen", addressRegion: "Lancashire", addressCountry: "GB" },
         founder: { "@type": "Person", name: business.owner, jobTitle: "Electrician" },

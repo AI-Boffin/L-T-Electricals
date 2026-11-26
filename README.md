@@ -1,6 +1,6 @@
-# L&T Electricals
+# L&T Electrical Solutions Ltd
 
-Marketing site for Liam Crooks and L&T Electricals, built with Next.js, Tailwind CSS, and `shadcn/ui`.
+Marketing site for Liam Crooks and L&T Electrical Solutions Ltd, built with Next.js, Tailwind CSS, and `shadcn/ui`.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ The contact form supports up to five image or video attachments totalling 4MB an
 
 The public contact details are defined in `src/lib/business.ts`. The visible service list and the structured service catalogue share `src/lib/services.ts`, keeping the website and its SEO information consistent.
 
-The Google rating is a dated, manually checked snapshot in `src/lib/business.ts` (5.0 from 69 reviews on 3 October 2026, displayed as “over 60”). Update the rating and check date after reviewing the live listing. Read/write buttons open Google's own review interfaces for this business; no widget, API, tracking embed or subscription is used. Do not add self-serving Google star-rating markup to the site.
+The Google rating and review count wording are maintained in `src/lib/business.ts`. Update the snapshot date alongside the figures. Read/write buttons open Google's own review interfaces for this business; no widget, API, tracking embed or subscription is used. Do not add self-serving Google star-rating markup to the site.
 
 ## Verification
 

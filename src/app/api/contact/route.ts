@@ -126,7 +126,7 @@ export async function POST(request: Request) {
       attachments,
       from: CONTACT_FROM_EMAIL,
       html: `
-        <h2>New website enquiry for L&amp;T Electricals</h2>
+        <h2>New website enquiry for L&amp;T Electrical Solutions Ltd</h2>
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Phone:</strong> ${escapeHtml(phone || "Not supplied")}</p>
@@ -138,8 +138,8 @@ export async function POST(request: Request) {
         <ul>${attachmentSummary}</ul>
       `,
       replyTo: email,
-      subject: `L&T Electricals enquiry: ${service || "General enquiry"} from ${name}`,
-      text: `New website enquiry for L&T Electricals
+      subject: `L&T Electrical Solutions Ltd enquiry: ${service || "General enquiry"} from ${name}`,
+      text: `New website enquiry for L&T Electrical Solutions Ltd
 
   Name: ${name}
   Email: ${email}
